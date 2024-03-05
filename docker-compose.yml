@@ -8,6 +8,8 @@ services:
       - REDIS_HOST=redis
     networks:
       - poll-tier
+    depends_on:
+      - db
     restart: always
 
   redis:
@@ -17,6 +19,9 @@ services:
     networks:
       - poll-tier
       - back-tier
+    depends_on:
+      - db
+      - worker
     restart: always
 
   worker:
@@ -30,6 +35,8 @@ services:
       - POSTGRES_PASSWORD=PWD
     networks:
       - back-tier
+    depends_on:
+      - db
     restart: always
 
   db:
@@ -66,8 +73,7 @@ services:
     networks:
       - result-tier
     depends_on:
-      db:
-        condition: service_healthy
+      - db
     restart: always
 
 networks:

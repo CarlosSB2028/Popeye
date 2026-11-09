@@ -18,7 +18,7 @@ Docker/Docker Compose project (Epitech DevOps, 2nd year): containerise and orche
 | `db` | stores votes (`schema.sql` loaded at init, healthcheck with `pg_isready`) | `postgres:16` |
 | `result` | live results page | built from `result/Dockerfile` (node:20-alpine) |
 
-My contribution is the container layer: the three Dockerfiles, `docker-compose.yml` (three isolated networks `poll-tier` / `back-tier` / `result-tier`, a named volume for the database, `depends_on` ordering, `restart: always`, a database healthcheck). The application code of the three services (Flask page, Java worker, Node results page) is the base provided for the exercise.
+My contribution is the container layer: the three Dockerfiles, `docker-compose.yml` (three isolated networks `poll-tier` / `back-tier` / `result-tier`, a named volume for the database, `depends_on` ordering, `restart: always`, a database healthcheck). The application code of the three services (Flask page, Java worker, Node results page) is, to my understanding, the base provided for the exercise (adapted from the well-known Docker example voting app); I did not write it.
 
 ## Run
 
@@ -40,6 +40,6 @@ Starts the stack, checks both web pages answer, posts votes and checks they reac
 
 - Database credentials (`USER` / `PWD`) are placeholders written in `docker-compose.yml`, not secrets handling; use env files or Docker secrets for anything real.
 - `result/Dockerfile` has a `WORKDIR` pointing at my school workstation path.
-- The compiled `worker/target/classes` and `.vscode` leftovers are committed.
+- The compiled `worker/target/classes` build output is committed.
 - `depends_on` only orders start-up (only `db` has a healthcheck, and the condition is not used), so services rely on `restart: always` to recover if a dependency is not ready.
 - The Compose `version` key is obsolete in recent Docker Compose.

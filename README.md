@@ -34,7 +34,7 @@ docker compose up --build
 tests/smoke.sh
 ```
 
-Starts the stack, checks both web pages answer, posts votes and checks they reach PostgreSQL through the worker. **Status: not run yet** — the environment used to prepare this repository could not reach package registries during `docker build`, so this has not been verified end-to-end by me since the original submission.
+Starts the stack, checks both web pages answer, posts votes and checks they reach PostgreSQL through the worker. **Status: passes** (Docker Desktop on Windows, Nov 2026, exit code 0): the poll page answers on :5000, the result page on :5001, and 4 submitted votes moved from Redis to PostgreSQL through the worker. Docker Compose warns that the top-level `version:` key is obsolete; it is harmless.
 
 ## Known limitations (kept as submitted)
 

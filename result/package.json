@@ -1,0 +1,9 @@
+{
+  "name": "result",
+  "version": "1.0.0",
+  "description": "Live results page for the Popeye poll (portfolio stand-in)",
+  "main": "server.js",
+  "private": true,
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "pg": "^8.11.3" }
+}
